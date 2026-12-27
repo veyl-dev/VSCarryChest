@@ -3,7 +3,6 @@ package studio.veyl.carrychest;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.block.Chest;
-import org.bukkit.block.Container;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -12,7 +11,6 @@ import org.bukkit.event.block.Action;
 import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
-import org.bukkit.event.player.PlayerRespawnEvent;
 import org.bukkit.event.player.PlayerToggleSprintEvent;
 import org.bukkit.inventory.EquipmentSlot;
 
@@ -25,6 +23,7 @@ final class CarryListener implements Listener {
     public void onInteract(PlayerInteractEvent event) {
         Player player=event.getPlayer();
         if (!player.isSneaking() || event.getHand()!=EquipmentSlot.HAND) return;
+        if (!player.hasPermission("vscarrychest.use")) return;
         if (event.getAction()==Action.LEFT_CLICK_BLOCK && event.getClickedBlock()!=null) {
             Block block=event.getClickedBlock();
             if (!isAllowed(block.getType()) || (plugin.getConfig().getBoolean("settings.require-empty-hand",true)
@@ -59,11 +58,5 @@ final class CarryListener implements Listener {
     }
     @EventHandler public void onDeath(PlayerDeathEvent event) {
         if (plugin.getConfig().getBoolean("settings.recover-on-death",true)) manager.recover(event.getEntity(),false);
-    }
-    @EventHandler public void onRespawn(PlayerRespawnEvent event) {
-        Player player=event.getPlayer();
-        plugin.getServer().getScheduler().runTask(plugin,()->{
-            if (manager.isCarrying(player)) manager.recover(player,false);
-        });
     }
 }

@@ -57,7 +57,7 @@ final class CarryManager {
         block.setType(Material.AIR, false);
         player.setWalkSpeed((float) plugin.getConfig().getDouble("settings.carry-speed", 0.1));
         display.addPassenger(player);
-        plugin.send(player, "picked-up".replace("%type%", data.getMaterial().name().toLowerCase().replace('_',' ')));
+        plugin.sendType(player, "picked-up", data.getMaterial().name().toLowerCase().replace('_',' '));
         return true;
     }
 

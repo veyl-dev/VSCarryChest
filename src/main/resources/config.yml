@@ -1,0 +1,43 @@
+# VSCarryChest 1.0.0
+settings:
+  carry-speed: 0.1
+  default-walk-speed: 0.2
+  display-scale: 0.8
+  display-offset:
+    x: -0.4
+    y: 0.0
+    z: -0.4
+  prevent-sprinting: true
+  recover-on-quit: true
+  recover-on-death: true
+  recovery-search-radius: 3
+  allow-chest: true
+  allow-trapped-chest: true
+  allow-barrel: true
+  deny-double-chests: true
+  require-empty-hand: true
+  placement-requires-air: true
+  protected-chestlock:
+    enabled: true
+    # Compatible with plugins using the Skript variable chestlock::owner::<location>
+    # This native integration is intentionally disabled unless the owner data is exposed by an API.
+messages:
+  prefix: "&8[&#FFD900&lVSCarryChest&8] &7"
+  picked-up: "&aYou picked up a %type%!"
+  placed: "&aYou placed the container down!"
+  already-carrying: "&cYou are already carrying something!"
+  protected: "&cYou cannot pick up protected blocks here!"
+  place-protected: "&cYou cannot place containers in this protected area!"
+  double-chest: "&cDouble chests are too heavy and unstable to carry!"
+  no-space: "&cNot enough space to place it here!"
+  click-block: "&cYou must click a block to place the container down!"
+  reset: "&aCarry state reset!"
+  nothing-carrying: "&cYou are not carrying anything!"
+  no-permission: "&cYou do not have permission."
+  info:
+    - "&f"
+    - "&8[&#FFD900&lVSCarryChest&8] &7v%version%"
+    - "&7Sneak + left-click a container with an empty hand to pick it up."
+    - "&7Sneak + right-click a block to place it."
+    - "&7Use &e/cc reset &7if your carry state gets stuck."
+    - "&f"

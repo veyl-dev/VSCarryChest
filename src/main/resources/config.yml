@@ -22,7 +22,7 @@ settings:
     # Compatible with plugins using the Skript variable chestlock::owner::<location>
     # This native integration is intentionally disabled unless the owner data is exposed by an API.
 messages:
-  prefix: "&8[&#FFD900&lVSCarryChest&8] &7"
+  prefix: "&#71F521&lVSCarryChest &8» &7"
   picked-up: "&aYou picked up a %type%!"
   placed: "&aYou placed the container down!"
   already-carrying: "&cYou are already carrying something!"

@@ -1,0 +1,18 @@
+name: VSCarryChest
+version: 1.0.0
+main: studio.veyl.carrychest.VSCarryChest
+api-version: '1.21'
+author: Veyl Studio
+description: Carry and safely relocate containers.
+commands:
+  carrychest:
+    description: CarryChest information and recovery.
+    aliases: [cc]
+    usage: /carrychest [reset]
+permissions:
+  vscarrychest.use:
+    description: Allows carrying containers.
+    default: true
+  vscarrychest.admin:
+    description: Allows administrative recovery and reload.
+    default: op
